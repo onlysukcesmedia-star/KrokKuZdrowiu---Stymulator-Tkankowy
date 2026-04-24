@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krok ku Zdrowiu - Stymulator Tkankowy</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&family=Maven+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        lightGold: '#F4E0A1',
+                        creamBg: '#FDFCF8', 
+                        darkText: '#1A1A1A', 
+                    },
+                    fontFamily: {
+                        sora: ['Sora', 'sans-serif'],
+                        maven: ['Maven Pro', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.4); 
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --gold-accent: #D4AF37;
+        }
+
+        body {
+            background-color: #FDFCF8;
+            color: #1A1A1A; 
+            font-family: 'Maven Pro', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(to right, #B8860B, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #D4AF37, #F4E0A1);
+            color: #000;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Auto-scrolling animation for reviews */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .scrolling-wrapper-auto {
+            display: flex;
+            width: max-content;
+            animation: scroll 60s linear infinite;
+        }
+
+        .scrolling-wrapper-auto:hover {
+            animation-play-state: paused;
+        }
+
+        /* Manual scroll for Metamorphosis */
+        .manual-scroll-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+        }
+        .manual-scroll-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        .manual-scroll-item {
+            scroll-snap-align: center;
+            flex-shrink: 0;
+        }
+
+        .active-dot {
+            position: relative;
+        }
+        .active-dot::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: #22C55E;
+            border: 2px solid #FDFCF8;
+            border-radius: 50%;
+        }
+
+        input, textarea {
+            background: rgba(255, 255, 255, 0.8) !important;
+            border: 1px solid rgba(212, 175, 55, 0.3) !important;
+            color: #1A1A1A !important;
+        }
+
+        input:focus {
+            border-color: #D4AF37 !important;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1) !important;
+            outline: none;
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: #4B5563;
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            padding-top: 10px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .section-light-bg {
+            background-color: #F9F7F2;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1333842578587326');
+    fbq('track', 'PageView');
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Promo Banner -->
+    <div class="bg-gold text-white py-2 px-4 sticky top-0 z-[60] shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-center gap-3 text-center">
+            <span class="font-sora text-xs md:text-sm font-bold uppercase tracking-wide">
+                Odbierze promocję - 400 zł na STYMULACJĘ TAKNKOWĄ | TYLKO DLA 30 PIERWSZYCH KOBIET !
+            </span>
+            <a href="#kontakt" class="bg-white text-gold px-4 py-1 rounded-full font-bold text-[10px] md:text-xs uppercase hover:bg-gray-100 transition-colors shadow-sm">
+                ODBIERZ PROMOCJĘ
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section (Above the Fold) -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-20 text-center">
+        <div class="active-dot mb-6">
+            <img src="https://imgur.com/07X9ojl.png" alt="Anna Poprawska" class="w-24 h-24 rounded-full border-2 border-gold object-cover">
+        </div>
+        
+        <h2 class="font-maven font-bold tracking-widest text-gold uppercase mb-2">Krok ku Zdrowiu</h2>
+        <h1 class="font-sora font-extrabold text-4xl md:text-6xl mb-4 leading-tight text-darkText">
+            Stymulator Tkankowy<br>
+            <span class="text-gradient-gold">MOLEKUŁA MŁODOŚCI</span>
+        </h1>
+        <p class="font-sora text-lg md:text-xl text-gray-700 mb-8 max-w-2xl font-semibold">
+            LIFTING NA POZIOMIE KOMÓRKOWYM
+        </p>
+        <p class="italic text-gray-500 mb-10">
+            "Za każdą twarzą kryje się opowieść… Jaką opowieść skrywa Twoja?"
+        </p>
+
+        <a href="#kontakt" class="btn-gold px-8 py-4 rounded-full text-lg uppercase tracking-wider mb-12">
+            Odbierz limitowaną promocję
+        </a>
+
+        <!-- Social Proof Avatars -->
+        <div class="flex flex-col items-center gap-4 glass p-6 w-full max-w-md shadow-sm">
+            <p class="text-sm text-gray-700 font-medium">Pomogliśmy ponad 190+ Kobietom z Rzeszowa:</p>
+            <div class="flex -space-x-3 overflow-hidden">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-creamBg" src="https://imgur.com/0TfN0lO.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-creamBg" src="https://imgur.com/10oqnhg.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-creamBg" src="https://imgur.com/IVFPXRn.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-creamBg" src="https://imgur.com/mLd6pfC.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-creamBg" src="https://imgur.com/xCAqDdT.png" alt="Klientka">
+                <img class="inline-block h-10 w-10 rounded-full ring-2 ring-creamBg" src="https://imgur.com/yzlWihj.png" alt="Klientka">
+            </div>
+        </div>
+    </section>
+
+    <!-- Metamorfozy Carousel -->
+    <section class="py-20 px-6 overflow-hidden section-light-bg">
+        <div class="max-w-7xl mx-auto">
+            <h3 class="font-sora text-2xl text-center mb-2 text-darkText font-bold">Efekty metamorfozy moich klientek 👇</h3>
+            <p class="text-center text-gray-500 text-sm mb-10">Przesuń manualnie w lewo lub w prawo</p>
+            
+            <div class="manual-scroll-container gap-6 px-4 pb-8" id="metamorphosis-track">
+                <div class="manual-scroll-item min-w-[280px] glass p-4 text-center shadow-sm">
+                    <img src="https://imgur.com/1LUcJz7.png" alt="Katarzyna 43 lata" class="rounded-lg mb-4 w-full h-64 object-cover">
+                    <p class="font-bold text-darkText">Katarzyna, 43 lata</p>
+                </div>
+                <div class="manual-scroll-item min-w-[280px] glass p-4 text-center shadow-sm">
+                    <img src="https://imgur.com/SrR4hN7.png" alt="Alicja 54 lata" class="rounded-lg mb-4 w-full h-64 object-cover">
+                    <p class="font-bold text-darkText">Alicja, 54 lata</p>
+                </div>
+                <div class="manual-scroll-item min-w-[280px] glass p-4 text-center shadow-sm">
+                    <img src="https://imgur.com/JQDCohJ.png" alt="Monika 40 lat" class="rounded-lg mb-4 w-full h-64 object-cover">
+                    <p class="font-bold text-darkText">Monika, 40 lat</p>
+                </div>
+                <div class="manual-scroll-item min-w-[280px] glass p-4 text-center shadow-sm">
+                    <img src="https://imgur.com/VhXPCfj.png" alt="Iwona 65 lat" class="rounded-lg mb-4 w-full h-64 object-cover">
+                    <p class="font-bold text-darkText">Iwona, 65 lat</p>
+                </div>
+                <div class="manual-scroll-item min-w-[280px] glass p-4 text-center shadow-sm">
+                    <img src="https://imgur.com/SoFj1t4.png" alt="Iza 54 lata" class="rounded-lg mb-4 w-full h-64 object-cover">
+                    <p class="font-bold text-darkText">Iza, 54 lata</p>
+                </div>
+                <div class="manual-scroll-item min-w-[280px] glass p-4 text-center shadow-sm">
+                    <img src="https://imgur.com/0B9bhY6.png" alt="Ewelina 49 lat" class="rounded-lg mb-4 w-full h-64 object-cover">
+                    <p class="font-bold text-darkText">Ewelina, 49 lat</p>
+                </div>
+                <div class="manual-scroll-item min-w-[280px] glass p-4 text-center shadow-sm">
+                    <img src="https://imgur.com/bqzR5ca.png" alt="Angelika 29 lat" class="rounded-lg mb-4 w-full h-64 object-cover">
+                    <p class="font-bold text-darkText">Angelika, 29 lat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moving Reviews Section -->
+    <section class="py-12 bg-creamBg overflow-hidden border-y border-gold/10">
+        <h3 class="text-center font-sora text-xl mb-8 text-darkText font-bold uppercase tracking-tight">Zobacz co piszą moje klientki:</h3>
+        <div class="scrolling-wrapper-auto" id="reviews-track">
+            <!-- Content injected by JS -->
+        </div>
+    </section>
+
+    <!-- Opis Zabiegu -->
+    <section class="py-20 px-6 max-w-4xl mx-auto">
+        <div class="glass p-8 md:p-12 relative overflow-hidden shadow-md">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-gold opacity-5 blur-3xl"></div>
+            <h2 class="font-sora text-3xl mb-6 text-darkText font-bold">Co to jest lifting na poziomie komórkowym?</h2>
+            <div class="space-y-4 text-gray-700 leading-relaxed font-medium">
+                <p><strong>Stymulatory Tkankowe</strong> to preparat do głębokiej odnowy i biostymulacji skóry. Bazuje na naturalnych polinukleotydach, które:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Wykazują wysokie właściwości hydrofilowe i dogłębnie nawilżają.</li>
+                    <li>Działają antyoksydacyjnie, eliminując wolne rodniki.</li>
+                    <li>Stymulują produkcję nowego kolagenu, elastyny i kwasu hialuronowego.</li>
+                </ul>
+                <p>To białka budulcowe skóry, od których zależy jej jędrność. Zabieg ujędrnia i odmładza skórę, wzmacniając ją przed destrukcyjnym wpływem czasu.</p>
+            </div>
+            <div class="mt-10 text-center">
+                <a href="#kontakt" class="btn-gold inline-block px-10 py-4 rounded-full uppercase text-sm">Odbierz promocję</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="py-20 px-6 section-light-bg">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-sora text-3xl text-center mb-16 text-gradient-gold uppercase font-bold">Stymulator Tkankowy krok po kroku</h2>
+            <div class="grid gap-8">
+                <!-- Krok 1 -->
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 flex-shrink-0 glass flex items-center justify-center font-bold text-gold border-gold/30 shadow-sm">1</div>
+                    <div>
+                        <h4 class="font-sora text-xl mb-2 text-darkText font-bold">ZAPIS</h4>
+                        <p class="text-gray-600">Zapisujesz się poprzez formularz. Recepcjonistka oddzwoni w ciągu kilku godzin, aby ustalić dogodny termin.</p>
+                    </div>
+                </div>
+                <!-- Krok 2 -->
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 flex-shrink-0 glass flex items-center justify-center font-bold text-gold border-gold/30 shadow-sm">2</div>
+                    <div>
+                        <h4 class="font-sora text-xl mb-2 text-darkText font-bold">KONSULTACJA</h4>
+                        <p class="text-gray-600">Wizytę zaczynamy od wywiadu zdrowotnego i omówienia efektów, na których Ci zależy.</p>
+                    </div>
+                </div>
+                <!-- Krok 3 -->
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 flex-shrink-0 glass flex items-center justify-center font-bold text-gold border-gold/30 shadow-sm">3</div>
+                    <div>
+                        <h4 class="font-sora text-xl mb-2 text-darkText font-bold">ZABIEG</h4>
+                        <p class="text-gray-600">Doświadczony kosmetolog wykonuje zabieg. Trwa on ok. 45 minut.</p>
+                    </div>
+                </div>
+                <!-- Krok 4 -->
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 flex-shrink-0 glass flex items-center justify-center font-bold text-gold border-gold/30 shadow-sm">4</div>
+                    <div>
+                        <h4 class="font-sora text-xl mb-2 text-darkText font-bold">EFEKTY</h4>
+                        <ul class="grid md:grid-cols-2 gap-3 text-sm text-gray-700 mt-2 font-medium">
+                            <li class="flex items-center gap-2">✔ Zredukowane zmarszczki</li>
+                            <li class="flex items-center gap-2">✔ Skóra pełna blasku</li>
+                            <li class="flex items-center gap-2">✔ Poprawa owalu</li>
+                            <li class="flex items-center gap-2">✔ Głębokie nawilżenie</li>
+                            <li class="flex items-center gap-2">✔ Ochrona anti-aging</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Section -->
+    <section class="py-20 px-6">
+        <div class="max-w-xl mx-auto glass p-8 border-gold/40 text-center relative shadow-lg">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-white px-4 py-1 rounded text-xs font-bold uppercase">Tylko w Rzeszowie</div>
+            <h2 class="font-sora text-2xl mb-2 text-darkText font-bold">Lifting na poziomie komórkowym</h2>
+            <p class="text-gray-500 mb-6 italic font-medium">Zabieg Stymulatorem Tkankowym</p>
+            
+            <div class="flex flex-col items-center gap-2 mb-8">
+                <span class="text-red-600 line-through text-3xl font-extrabold opacity-90">900 zł</span>
+                <span class="text-5xl font-extrabold text-gold">500 zł</span>
+                <span class="text-xs text-green-600 font-bold">OSZCZĘDZASZ 400 ZŁ (45% RABAT)</span>
+            </div>
+
+            <div class="space-y-3 mb-8 text-sm text-gray-700 font-medium">
+                <p>⏳ Czas trwania: ok. 45 minut</p>
+                <p>📉 Najniższa cena w ciągu ostatnich 30 dni!</p>
+                <p class="text-gold font-bold text-base">🔥 Tylko dla pierwszych 30 osób!</p>
+            </div>
+
+            <a href="#kontakt" class="btn-gold block w-full py-4 rounded-xl text-lg uppercase tracking-widest">Zarezerwuj i odbierz rabat</a>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="kontakt" class="py-20 px-6 section-light-bg">
+        <div class="max-w-xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="font-sora text-3xl mb-4 leading-tight text-darkText font-bold">Chcesz ODMŁODZIĆ SWOJĄ TWARZ i nie martwić się procesem starzenia?</h2>
+                <p class="text-gray-600 font-medium">Wypełnij krótki formularz. Zadzwonię w ciągu 24 godzin.</p>
+            </div>
+
+            <form id="leadForm" class="space-y-6">
+                <div>
+                    <input type="text" id="name" name="name" placeholder="Twoje Imię" required class="w-full px-5 py-4 rounded-xl glass outline-none shadow-sm">
+                </div>
+                <div>
+                    <input type="tel" id="phone" name="phone" placeholder="Aktualny numer telefonu" required class="w-full px-5 py-4 rounded-xl glass outline-none shadow-sm">
+                </div>
+                <div>
+                    <input type="email" id="email" name="email" placeholder="Aktualny e-mail" required class="w-full px-5 py-4 rounded-xl glass outline-none shadow-sm">
+                </div>
+                
+                <label class="flex items-start gap-3 cursor-pointer text-xs text-gray-600 font-medium">
+                    <input type="checkbox" required class="mt-1 w-4 h-4 rounded border-gray-300 text-gold focus:ring-gold">
+                    <span>Zgadzam się na przetwarzanie moich danych zgodnie z <a href="https://docs.google.com/document/d/1DrH_q7jHOmiBzJt3adUUH_TXojJNXcJprZy5TSoZdc8/edit?usp=sharing" target="_blank" class="text-gold underline">polityką prywatności</a>.</span>
+                </label>
+
+                <button type="submit" class="btn-gold w-full py-5 rounded-xl uppercase text-lg tracking-widest shadow-md">Zapisz mnie na listę</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SEKSCJA FAQ -->
+    <section class="py-20 px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="font-sora text-3xl text-center mb-12 text-darkText font-bold uppercase tracking-tight">SEKCJA FAQ</h2>
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">1. DLACZEGO ZABIEG Stymulatorem Tkankowym JEST TAK WYJĄTKOWY ?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Stymulator Tkankowy nadaje się do każdego rodzaju skóry, w tym wrażliwej. Sprawdzi się w kondycjonowaniu cery odwodnionej, niedotlenionej, także dojrzałej, z objawami starzenia. Ponadto może stanowić rozwiązanie first treatment, idealne dla osób 20-, 30- letnich świadomie podchodzących do pielęgnacji skóry. <br><br>
+                        Preparat Stymulator Tkankowy można zastosować do poprawy skóry twarzy, szyi i dekoltu, a także rąk.
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">2. CZY ZABIEG Stymulatorem Tkankowym JEST BOLESNY ?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Nie, zabieg jest bezbolesny. W jego trakcie możesz odczuwać jedynie delikatne mrowienie lub szczypanie.
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">3. CO MOGĘ ROBIĆ PO ZABIEGU ?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Po zabiegu bez przeszkód możesz wrócić do aktywności zawodowej. Na 7 dni zrezygnuj z sauny i basenu. Ćwiczenia fizyczne możesz bezpiecznie wykonywać następnego dnia po zabiegu.
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">4. KIEDY BĘDĄ PIERWSZE EFEKTY?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Pierwszy efekt widoczny jest bezpośrednio po zabiegu. Na efekt ostateczny trzeba poczekać ok. 3-6 tygodni od zabiegu.
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">5. Jak długo utrzymują się efekty?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Efekt utrzymuje się od 1 do 1,5 roku.
+                    </div>
+                </div>
+                <!-- FAQ 6 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">6. JAKIE SĄ PRZECIWWSKAZANIA?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Ciąża i laktacja, choroby autoimmunologiczne, schorzenia ogólnoustrojowe, niewyrównane choroby nowotworowe, infekcje skóry, aktywna opryszczka.
+                    </div>
+                </div>
+                <!-- FAQ 7 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">7. KTO WYKONUJE ZABIEG ?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Zabieg wykonywany jest przez doświadczonego specjalistę z wykształceniem pielęgniarskim Panią mgr Annę Poprawską.
+                    </div>
+                </div>
+                <!-- FAQ 8 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">8. CZY MOŻNA PŁACIĆ KARTĄ?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Tak, w gabinecie można płacić kartą.
+                    </div>
+                </div>
+                <!-- FAQ 9 -->
+                <div class="faq-item glass p-6 cursor-pointer shadow-sm border border-gold/10">
+                    <div class="flex justify-between items-center py-2" onclick="toggleFaq(this)">
+                        <span class="font-bold pr-4 text-sm md:text-base text-darkText uppercase">9. CZY PRZY GABINECIE ZNAJDUJĘ SIĘ PARKING?</span>
+                        <span class="faq-icon transition-transform text-gold">▼</span>
+                    </div>
+                    <div class="faq-content leading-relaxed font-medium text-gray-700">
+                        Tak, przy gabinecie znajduje się parking.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section class="py-20 px-6 section-light-bg">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2 glass p-2 shadow-md">
+                <img src="https://imgur.com/a/BBdy6A5.png" alt="Anna Poprawska" class="rounded-xl w-full" onerror="this.src='https://imgur.com/07X9ojl.png'">
+            </div>
+            <div class="w-full md:w-1/2 space-y-6">
+                <h2 class="font-sora text-3xl text-gradient-gold font-bold">O mnie</h2>
+                <p class="text-gray-700 italic font-semibold">Nazywam się Anna Poprawska – z wykształcenia jestem pielęgniarką, a z serca – pasjonatką piękna i naturalnych efektów.</p>
+                <p class="text-gray-600 text-sm leading-relaxed font-medium">Prowadzę swój gabinet od lat i pomogłam już setkom Kobiet z Rzeszowa i okolic odkryć swoje piękno, co jest moją największą motywacją. Od lat pracuję z pacjentami, pomagając im nie tylko odzyskać promienny wygląd, ale przede wszystkim pewność siebie. Moje doświadczenie łączy wiedzę medyczną z zaawansowaną kosmetologią estetyczną.</p>
+                <div class="pt-4 border-t border-gold/20">
+                    <p class="font-bold text-gold text-lg">Krok ku Zdrowiu</p>
+                    <p class="text-sm text-darkText font-bold">ul. Jana Kochanowskiego 18, 35-208 Rzeszów</p>
+                    <p class="text-sm text-darkText font-bold">+48 533 339 429</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-sora text-3xl text-center mb-12 text-darkText font-bold uppercase">Znajdziesz nas tutaj</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2562.158359489569!2d21.99616017688755!3d50.04584281636125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473cfb028c94e419%3A0x6b16e8869c9b110f!2sJana%20Kochanowskiego%2018%2C%2035-208%20Rzesz%C3%B3w!5e0!3m2!1spl!2spl!4v1713971400000!5m2!1spl!2spl" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-white border-t border-gold/10">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-xs text-gray-500 font-medium">&copy; 2024 Krok Ku Zdrowiu - Anna Poprawska. Wszystkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/50 backdrop-blur-sm">
+        <div class="glass p-8 max-w-sm text-center shadow-2xl bg-white/95">
+            <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-4xl shadow-md">✓</div>
+            <h3 class="font-sora text-2xl mb-4 text-darkText font-bold">Dziękuje Gotowe!</h3>
+            <p class="text-gray-700 mb-6 font-medium">Skontaktuje się z Tobą w ciągu 24h od wysłania zgłoszenia. Proszę zapisz mój numer tel. <br><strong class="text-gold">600 314 220</strong></p>
+            <p class="mb-6 italic font-bold">Do usłyszenia Anna :)</p>
+            <button onclick="document.getElementById('successModal').classList.add('hidden')" class="btn-gold px-8 py-2 rounded-lg">Zamknij</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
+        const reviews = [
+            { name: "Marta", city: "Rzeszów", text: "Niesamowita metamorfoza! Bruzdy nosowo-wargowe niemal zniknęły. Twarz wygląda o 5 lat młodziej!" },
+            { name: "Kasia", city: "Drabinianka", text: "Rewelacja, skóra jest napięta. Owal twarzy wyraźnie się podniósł." },
+            { name: "Anna", city: "Nowe Miasto", text: "Pozbyłam się stresu z twarzy i zmarszczek wokół oczu. Pani Ania to czarodziejka!" },
+            { name: "Jolanta", city: "Słocina", text: "Zmarszczki na czole były moją zmorą. Teraz skóra jest gładka." },
+            { name: "Beata", city: "Pobitno", text: "Najlepszy zabieg w Rzeszowie. Bez bólu, a efekt odmłodzenia przeszedł moje oczekiwania." },
+            { name: "Ewa", city: "Kielanówka", text: "Głębokie nawilżenie i blask. Bruzdy stały się płytkie i prawie niewidoczne." },
+            { name: "Zofia", city: "Staromieście", text: "Efekt liftingu bez skalpela. Owal twarzy wrócił do formy." },
+            { name: "Kamila", city: "Zalesie", text: "Bruzdy na czole wygładzone po jednej wizycie. Bardzo profesjonalnie." },
+            { name: "Olga", city: "Przybyszówka", text: "Dzięki zabiegowi pozbyłam się kurzych łapek. Wyglądam na wypoczętą." },
+            { name: "Magda", city: "Baronówka", text: "Skóra stała się elastyczna i jędrna. Wyglądam promiennie." },
+            { name: "Halina", city: "Rzeszów", text: "Ujędrnienie widoczne gołym okiem. Moja cera odżyła." },
+            { name: "Renata", city: "Nowe Miasto", text: "Głębokie zmarszczki na szyi się wygładziły. Skóra jest aksamitna." },
+            { name: "Karolina", city: "Słocina", text: "Twarz jest napięta, a zmarszczki mimiczne zniknęły. Super efekt." },
+            { name: "Teresa", city: "Staromieście", text: "Efekt odmłodzenia u 50-latki jest zachwycający. Polecam!" },
+            { name: "Urszula", city: "Pobitno", text: "Poprawa gęstości skóry już po kilku dniach. Bruzda między brwiami zniknęła." },
+            { name: "Iwona", city: "Kielanówka", text: "Ujędrnienie, blask i zero zmarszczek wokół oczu. Pani Ania jest najlepsza." },
+            { name: "Barbara", city: "Zalesie", text: "Poprawa owalu twarzy to największy plus. Policzki się uniosły." },
+            { name: "Grażyna", city: "Drabinianka", text: "Redukcja stresu widoczna na twarzy. Wyglądam jak po wakacjach." },
+            { name: "Alicja", city: "Przybyszówka", text: "Bruzdy nosowo-wargowe wypełniły się naturalnie. Twarz młodsza." },
+            { name: "Danuta", city: "Baronówka", text: "Skóra jednolita, gładka i niesamowicie mocna. Zero zmarszczek!" }
+        ];
+
+        const reviewsTrack = document.getElementById('reviews-track');
+        const allReviews = [...reviews, ...reviews];
+        
+        allReviews.forEach(rev => {
+            const div = document.createElement('div');
+            div.className = 'glass p-6 mx-4 w-80 flex-shrink-0 text-sm shadow-sm border-gold/10';
+            div.innerHTML = `
+                <div class="text-gold mb-2">★★★★★</div>
+                <p class="mb-4 text-gray-700 font-medium italic">"${rev.text}"</p>
+                <div class="font-bold text-darkText flex items-center gap-2">
+                    <span class="w-2 h-2 bg-gold rounded-full"></span>
+                    ${rev.name}, ${rev.city}
+                </div>
+            `;
+            reviewsTrack.appendChild(div);
+        });
+
+        const form = document.getElementById('leadForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Wysyłanie...";
+            btn.disabled = true;
+
+            const formData = {
+                date: new Date().toLocaleDateString(),
+                name: document.getElementById('name').value,
+                tel: document.getElementById('phone').value,
+                email: document.getElementById('email').value
+            };
+
+            try {
+                const response = await fetch('https://hook.eu1.make.com/h8ej4at9m3hbetp8n457powdqdeofyea', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                if (response.ok) {
+                    document.getElementById('successModal').classList.remove('hidden');
+                    document.getElementById('successModal').style.display = 'flex';
+                    form.reset();
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Błąd wysyłania.');
+            } finally {
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
